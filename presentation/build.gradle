@@ -1,0 +1,24 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "com.anangkur.budgetku.presentation"
+}
+
+dependencies {
+
+    implementation(project(':domain'))
+
+    implementation Deps.androidxLifecycleRuntime
+    implementation Deps.androidxViewModel
+    implementation Deps.androidxLivedata
+
+    implementation Deps.coroutineCore
+    implementation Deps.coroutineAndroid
+
+    implementation platform(Deps.firebaseBom)
+    implementation Deps.firebaseAuth
+    implementation Deps.firebaseFirestore
+    implementation Deps.firebaseStorage
+    implementation Deps.firebaseConfig
+    implementation Deps.firebaseMessaging
+}

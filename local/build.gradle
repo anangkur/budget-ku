@@ -1,0 +1,16 @@
+apply plugin: 'com.android.library'
+apply plugin: 'com.google.devtools.ksp'
+
+android{
+    namespace = "com.anangkur.budgetku.local"
+}
+
+dependencies {
+
+    implementation(project(':data'))
+
+    implementation Deps.androidxRoom
+    ksp Deps.androidxRoomCompiler
+
+    implementation Deps.androidxLivedata
+}

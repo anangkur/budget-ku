@@ -1,0 +1,37 @@
+pluginManagement {
+    repositories {
+        google()
+        mavenCentral()
+        gradlePluginPortal()
+    }
+}
+
+dependencyResolutionManagement {
+    repositoriesMode.set(org.gradle.api.initialization.resolve.RepositoriesMode.FAIL_ON_PROJECT_REPOS)
+    repositories {
+        google()
+        mavenCentral()
+        // JitPack is the only source of the hand-published UI libraries below.
+        maven {
+            url = 'https://jitpack.io'
+            content {
+                includeGroup 'com.github.anangkur'
+                includeGroup 'com.github.esafirm.android-image-picker'
+                includeGroup 'com.github.CanHub'
+                includeGroup 'com.github.cachapa'
+            }
+        }
+    }
+}
+
+rootProject.name='Budget Ku'
+include ':features:dashboard'
+include ':features:budget'
+include ':features:auth'
+include ':features:news'
+include ':app'
+include ':data'
+include ':local'
+include ':remote'
+include ':domain'
+include ':presentation'

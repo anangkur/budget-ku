@@ -1,0 +1,14 @@
+apply plugin: 'com.android.library'
+
+android{
+    namespace = "com.anangkur.budgetku.data"
+}
+
+dependencies {
+    implementation(project(':domain'))
+
+    implementation platform(Deps.firebaseBom)
+    implementation Deps.firebaseAuth
+    implementation Deps.firebaseFirestore
+    implementation Deps.firebaseStorage
+}

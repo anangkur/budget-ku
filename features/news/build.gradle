@@ -1,0 +1,19 @@
+apply plugin: 'com.android.dynamic-feature'
+apply plugin: 'kotlin-parcelize'
+
+android {
+    namespace = "com.anangkur.budgetku.news"
+}
+
+dependencies {
+    implementation project(':app')
+    implementation(project(':presentation'))
+    implementation project(':domain')
+
+    implementation Deps.androidxAppCompat
+
+    implementation Deps.androidxNavFragment
+    implementation Deps.androidxNavUi
+
+    implementation Deps.androidxConstraintLayout
+}

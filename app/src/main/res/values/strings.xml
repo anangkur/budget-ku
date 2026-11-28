@@ -1,0 +1,33 @@
+<resources>
+    <string name="app_name">Budget Ku</string>
+
+    <string name="title_news">feature-news</string>
+    <string name="title_auth">feature-auth</string>
+
+    <string name="btn_muat_ulang">Muat Ulang</string>
+    <string name="btn_camera">Camera</string>
+    <string name="btn_gallery">Gallery</string>
+
+    <string name="label_select_image_from">Select Image from</string>
+
+    <string name="text_todo">TODO</string>
+
+    <string name="error_default">Terjadi kesalahan</string>
+    <string name="title_budget">budget</string>
+    <string name="title_dashboard">dashboard</string>
+
+    <string name="calc_dialog_clear">Clear</string>
+    <string name="calc_dialog_cancel">Cancel</string>
+    <string name="calc_dialog_ok">OK</string>
+
+    <string name="calc_answer">Ans</string>
+
+    <string-array name="calc_dialog_errors">
+        <item>Division by zero</item>
+        <item>Out of bounds</item>
+        <item>Result must be positive</item>
+        <item>Result must be negative</item>
+    </string-array>
+
+    <string name="calc_dialog_erase">Erase</string>
+</resources>

@@ -1,0 +1,59 @@
+// Top-level build file where you can add configuration options common to all sub-projects/modules.
+
+buildscript {
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath Deps.toolsGradleAndroid
+        // AGP 9 has built-in Kotlin support; these classpath entries pin the Kotlin Gradle
+        // plugin and KSP the modules use (see Depedencies.kt).
+        classpath Deps.toolsKotlin
+        classpath Deps.toolsKsp
+        classpath Deps.googleServices
+        classpath Deps.firebaseCrashlyticsGradle
+    }
+}
+
+// Repositories are declared once in settings.gradle (dependencyResolutionManagement).
+subprojects {
+    configurations.all {
+        exclude group: "com.google.guava", module: "listenablefuture"
+    }
+
+    afterEvaluate { project ->
+        if (project.hasProperty('android')) {
+            android {
+                compileSdk = Config.compileSdk
+
+                defaultConfig {
+                    minSdk = Config.minSdk
+                    targetSdk = Config.targetSdk
+                    testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+                }
+
+                compileOptions {
+                    sourceCompatibility Config.javaVersion
+                    targetCompatibility Config.javaVersion
+                }
+
+                viewBinding {
+                    enabled = true
+                }
+
+                if (project.plugins.hasPlugin('com.android.dynamic-feature')) {
+                    lint {
+                        // Feature layouts reference custom views from the base module, which is
+                        // packaged into the base APK rather than exposing them to lint.
+                        disable 'MissingClass'
+                    }
+                }
+            }
+        }
+    }
+}
+
+tasks.register('clean', Delete) {
+    delete rootProject.layout.buildDirectory
+}

@@ -1,0 +1,23 @@
+*.iml
+.gradle
+/local.properties
+/.idea/*
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+/buildSrc/build
+/.kotlin
+
+# Signing material and built artifacts — never commit these
+*.jks
+*.keystore
+*.pepk
+*.p12
+*.aab
+*.apk
+keystore.properties
+
+# Firebase config is project-specific; ship google-services.json.example instead
+app/google-services.json

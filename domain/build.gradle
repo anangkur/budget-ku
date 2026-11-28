@@ -1,0 +1,31 @@
+apply plugin: 'com.android.library'
+
+// NewsAPI key is supplied via local.properties (gitignored) and exposed through
+// BuildConfig so no credential is hardcoded in source.
+def localProperties = new Properties()
+def localPropertiesFile = rootProject.file('local.properties')
+if (localPropertiesFile.exists()) {
+    localPropertiesFile.withInputStream { localProperties.load(it) }
+}
+def newsApiKey = localProperties.getProperty('NEWS_API_KEY', "")
+
+android{
+    namespace = "com.anangkur.budgetku.domain"
+
+    buildFeatures {
+        buildConfig = true
+    }
+
+    defaultConfig {
+        buildConfigField "String", "NEWS_API_KEY", "\"${newsApiKey}\""
+    }
+}
+
+dependencies {
+    implementation Deps.androidxLivedata
+
+    implementation platform(Deps.firebaseBom)
+    implementation Deps.firebaseAuth
+    implementation Deps.firebaseFirestore
+    implementation Deps.firebaseStorage
+}

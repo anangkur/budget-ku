@@ -1,0 +1,15 @@
+apply plugin: "com.android.dynamic-feature"
+apply plugin: 'kotlin-parcelize'
+
+
+android {
+    namespace = "com.anangkur.budgetku.budget"
+}
+
+dependencies {
+    implementation project(':app')
+    implementation project(':presentation')
+    implementation Deps.androidxSwipeRefresh
+    implementation Deps.expandableView
+    implementation Deps.materialCalendar
+}

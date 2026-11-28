@@ -1,0 +1,10 @@
+# Copy this file to local.properties and fill in the values.
+# local.properties is gitignored and must never be committed.
+
+# Path to your Android SDK installation.
+sdk.dir=/path/to/Android/sdk
+
+# NewsAPI key used by the news feed — https://newsapi.org/register
+# Leave empty to build without the news feature; the app fails with a clear
+# message at runtime if it is missing.
+NEWS_API_KEY=

@@ -1,0 +1,14 @@
+apply plugin: 'com.android.dynamic-feature'
+
+android {
+    namespace = "com.anangkur.budgetku.auth"
+}
+
+dependencies {
+    implementation project(':app')
+    implementation project(':presentation')
+
+    implementation platform(Deps.firebaseBom)
+    implementation Deps.firebaseAuth
+    implementation Deps.googleAuth
+}

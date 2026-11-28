@@ -1,0 +1,20 @@
+apply plugin: 'com.android.library'
+
+android {
+    namespace = "com.anangkur.budgetku.remote"
+}
+
+dependencies {
+
+    implementation(project(':data'))
+
+    implementation Deps.retrofitConverterGson
+    implementation Deps.retrofit
+    implementation Deps.okhttp
+    implementation Deps.okhttpLoggingInterceptor
+
+    implementation platform(Deps.firebaseBom)
+    implementation Deps.firebaseAuth
+    implementation Deps.firebaseFirestore
+    implementation Deps.firebaseStorage
+}

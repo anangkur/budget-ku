@@ -1,0 +1,10 @@
+apply plugin: "com.android.dynamic-feature"
+
+android {
+    namespace = "com.anangkur.budgetku.dashboard"
+}
+
+dependencies {
+    implementation project(':app')
+    implementation project(':presentation')
+}
