@@ -11,7 +11,7 @@ supported; there are no maintained release branches.
 
 Use GitHub's private vulnerability reporting on this repository:
 
-1. Go to <https://github.com/anangkur/budget-ku-public/security/advisories/new>.
+1. Go to <https://github.com/anangkur/budget-ku/security/advisories/new>.
 2. Describe the issue, the affected version or commit, and the steps to reproduce.
 
 You can expect an acknowledgement within a week and a decision on a fix timeline after that. Please
