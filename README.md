@@ -1,6 +1,6 @@
 # Budget Ku — Budget Management & Money Tracker
 
-[![CI](https://github.com/anangkur/budget-ku/actions/workflows/ci.yml/badge.svg)](https://github.com/anangkur/budget-ku/actions/workflows/ci.yml)
+[![CI](https://github.com/anangkur/budget-ku-public/actions/workflows/ci.yml/badge.svg)](https://github.com/anangkur/budget-ku-public/actions/workflows/ci.yml)
 ![Platform](https://img.shields.io/badge/platform-Android-green)
 ![Kotlin](https://img.shields.io/badge/kotlin-2.4.21-purple)
 ![License](https://img.shields.io/badge/license-MIT-blue)
@@ -58,8 +58,8 @@ Budget Ku is distributed as source, so installing it means building it from a fr
 a device or emulator on Android 7.0 (API 24) or newer.
 
 ```bash
-git clone https://github.com/anangkur/budget-ku.git
-cd budget-ku
+git clone https://github.com/anangkur/budget-ku-public.git
+cd budget-ku-public
 cp local.properties.example local.properties   # then set sdk.dir, see Local setup
 ./gradlew :app:installDebug                    # build and install on the connected device
 ```
