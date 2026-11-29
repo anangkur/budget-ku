@@ -13,6 +13,22 @@ if (googleServicesFile.exists()) {
 
 android {
     namespace = "com.anangkur.budgetku"
+
+    // Release signing is opt-in via environment variables so a clean clone and
+    // the ordinary CI job still build unsigned. The release workflow supplies
+    // these from encrypted GitHub secrets decoded from Bitwarden.
+    def releaseStoreFile = System.getenv("BUDGETKU_STORE_FILE")
+    if (releaseStoreFile) {
+        signingConfigs {
+            release {
+                storeFile file(releaseStoreFile)
+                storePassword System.getenv("BUDGETKU_STORE_PASSWORD")
+                keyAlias System.getenv("BUDGETKU_KEY_ALIAS")
+                keyPassword System.getenv("BUDGETKU_KEY_PASSWORD")
+            }
+        }
+    }
+
     defaultConfig {
         applicationId = "com.anangkur.budgetku"
         versionCode = 100
@@ -25,6 +41,9 @@ android {
         }
         release {
             minifyEnabled = false
+            if (releaseStoreFile) {
+                signingConfig signingConfigs.release
+            }
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
         }
     }
