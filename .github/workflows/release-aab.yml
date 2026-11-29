@@ -27,6 +27,24 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@48b5f213c81028ace310571dc5ec0fbbca0b2947 # v4
 
+      - name: Resolve version from tag
+        id: version
+        if: startsWith(github.ref, 'refs/tags/')
+        env:
+          TAG_NAME: ${{ github.ref_name }}
+        run: |
+          if ! printf '%s' "$TAG_NAME" | grep -Eq '^v[0-9]+\.[0-9]+\.[0-9]+$'; then
+            echo "Release tags must be vMAJOR.MINOR.PATCH" >&2
+            exit 1
+          fi
+          VERSION=${TAG_NAME#v}
+          MAJOR=${VERSION%%.*}
+          REST=${VERSION#*.}
+          MINOR=${REST%%.*}
+          PATCH=${REST##*.}
+          echo "name=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "code=$((MAJOR * 10000 + MINOR * 100 + PATCH))" >> "$GITHUB_OUTPUT"
+
       - name: Decode release keystore
         env:
           KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
@@ -41,7 +59,13 @@ jobs:
           BUDGETKU_STORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
           BUDGETKU_KEY_ALIAS: key0
           BUDGETKU_KEY_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
-        run: ./gradlew --no-daemon --console=plain :app:bundleRelease
+          BUDGETKU_VERSION_NAME: ${{ steps.version.outputs.name }}
+          BUDGETKU_VERSION_CODE: ${{ steps.version.outputs.code }}
+        run: |
+          ARGS=()
+          if [ -n "$BUDGETKU_VERSION_NAME" ]; then ARGS+=("-PbudgetkuVersionName=$BUDGETKU_VERSION_NAME"); fi
+          if [ -n "$BUDGETKU_VERSION_CODE" ]; then ARGS+=("-PbudgetkuVersionCode=$BUDGETKU_VERSION_CODE"); fi
+          ./gradlew --no-daemon --console=plain "${ARGS[@]}" :app:bundleRelease
 
       - name: Verify signing certificate
         env:
